@@ -1,3 +1,15 @@
+# Engineering review — Task 03D
+
+**Approved.** [Ablation results, limitations and Task 04 proposals](docs/causal_ablation.md)
+cover the entire 150-trial budget. Five matched delay seeds were used per cell.
+
+- At 0.24 m/s, 0/5 settled trials started, while both intermediate histories and established walking yielded late gait in 5/5 each.
+- At 0.2425 m/s, 3/5 randomized-delay trials started. Zero and fixed four-step delays each yielded 0/5. At 0.25 all three delay settings gave 5/5.
+- Synchronized observations and the historical motor approximation shortened mean latency for the same three near-transition initiators. The latter comparison includes a different preparation state and a bundle of servo changes.
+- The official walking teacher started 5/5 at 0.2425 yet reached only 0.127 m/s. Both public exports match pinned Hub hashes. Run attribution relies on upstream documentation. Training causality remains open.
+
+The 30 overlapping reference trajectories reproduced Task 03C exactly across six recorded arrays. Analysis checked all target deliveries, matched prefixes and finite recordings. No falls or unexpected active ground contacts occurred. All seven existing regression tests passed. Task 02 and 03C configurations and recordings remain unchanged. Generated data and teacher files are ignored. No training was performed.
+
 # Engineering review — Task 03C
 
 **Approved.** [Command response report and video gallery](docs/command_response.md)

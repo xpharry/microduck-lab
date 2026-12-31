@@ -61,3 +61,17 @@ Open questions include the lower maintenance boundary, sensitivity to preparatio
 and ramp duration, and the cause of undertracking. Yaw preparation exceeded the
 historical command range. The [training and inference discrepancies](docs/training_inference_comparison.md)
 and proposed actuator and backlash comparisons remain unresolved.
+
+## Task 03D — approved
+
+[150 paired trajectories](docs/causal_ablation.md) reproduced the forward
+entry-state effect. Changing command delay affected marginal starts. Earlier
+starts with synchronized observations or the historical motor approximation
+still left substantial steady error. Both official teacher exports were evaluated.
+Independent verification against original training checkpoint bytes remains open.
+
+## Task 04 — recommended baseline, pending review
+
+Preserve the [evaluation and training controls](docs/causal_ablation.md#hypothesis-inventory-and-task-04-recommendations).
+Start with a versioned reconstruction of the historical PPO and teacher pipeline.
+Separate training interventions on supervision, command sampling and reward design.

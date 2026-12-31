@@ -65,3 +65,12 @@ For each pair report contact liftoff latency with no-lift trials marked censored
 contact fractions, signed mean and RMSE, yaw drift, displacement, fall/reset
 counts and per-seed paired differences. Show both full-window and settled
 results. No performance cutoff or follow-up run was introduced.
+
+## Task 03D evidence update
+
+The [paired ablations](causal_ablation.md#hypothesis-inventory-and-task-04-recommendations)
+support entry-state dependence and delay-sensitive forward initiation. Synchronized
+observations and the historical motor approximation changed onset latency.
+Steady undertracking persisted with the walking teacher. Its role in learning,
+the reward and sampling hypotheses, and the yaw-specific explanation remain
+open. The motor comparison includes preparation and several linked servo properties.
