@@ -1,0 +1,6 @@
+[submodule "third_party/microduck"]
+	path = third_party/microduck
+	url = https://github.com/pollen-robotics/microduck.git
+[submodule "third_party/microduck_rl"]
+	path = third_party/microduck_rl
+	url = https://github.com/pollen-robotics/microduck_rl.git
