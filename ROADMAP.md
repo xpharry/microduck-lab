@@ -41,3 +41,19 @@ The 1.50 rad/s demonstration lies above the training recipe's ±1.0 rad/s
 yaw range. The low-command response and tracking errors remain unexplained.
 All [training and inference differences](docs/control_pipeline.md#training-source-versus-inference)
 remain open for investigation. Their effects on tracking have not been isolated.
+
+## Task 03B — training analysis, approved
+
+- [Training environment](docs/training_environment.md) traces the registered historical task, observations, transitions, command mixture and episode boundaries.
+- [Reward inventory](docs/reward_function.md) records all 28 terms and their schedules.
+- [Domain randomization](docs/domain_randomization.md) distinguishes persistent variation, reset events and feedback delays.
+- [PPO and provenance](docs/ppo_configuration.md) separates the v7 checkpoint, its documented launch and later defaults.
+- [Training versus inference](docs/training_inference_comparison.md) extends the Task 03A discrepancies and ranks questions for follow-up.
+
+## Task 03C — proposed only
+
+Start with the accepted recordings. Then consider paired gait initiation versus
+continuation, turning in place versus walking, and isolated actuator and
+backlash comparisons. Keep in-range trials distinct from the 1.50 rad/s
+demonstration. See the [proposed protocol](docs/training_inference_comparison.md#task-03c-proposals-only).
+No cause has been established and no new locomotion experiment has run.

@@ -1,3 +1,45 @@
+# Engineering review — Task 03B
+
+**Approved.** The official VelStand artifact maps to the v7 training
+run j4i6yoq2 at model_1250.pt. Upstream describes the later official v9 release
+as the same policy after a rollback. The [provenance record](docs/ppo_configuration.md)
+distinguishes the documented 4,096-world warm start from the registry defaults
+and subsequent yaw-remap and metal-gear recipes.
+
+## What the audit established
+
+- The [training task](docs/training_environment.md) uses a partial 61-value
+  actor view and a privileged critic with 76 expected inputs. The widths are
+  derived from source and sensor shapes. The critic was not instantiated.
+- All [28 configured reward terms](docs/reward_function.md) matched the
+  historical registry by name and starting weight. All 11 weight schedules
+  matched their final values. Recovery incentives start after iteration 600,
+  and six protection terms reach full weight after 1000.
+- [Teacher supervision](docs/ppo_configuration.md#second-update-after-ppo)
+  is an additional actor update after PPO. The walk anchor is distinct from
+  the warm-start parent. Upstream reports weak yaw in that anchor.
+- The [sampling rules](docs/training_environment.md#command-generator)
+  concentrate forward-only draws at +0.30 m/s. Generic draws still cover
+  smaller speeds. This is a training distribution effect, separate from a
+  runtime command threshold.
+- The [randomization audit](docs/domain_randomization.md) found a 5×5
+  generator in the reconstructed registry despite a 10×20 declaration.
+  It also identified a default 1.75 A phase-current limit in historical BAM.
+  The original job's realized terrain and actuator state remain unverified.
+
+## Limits and next decision
+
+The analysis used archived source, configuration imports, pinned package code
+and existing results. The original job YAML, optimizer state and sampled
+trajectories were unavailable to this audit. Source settings alone cannot
+attribute the measured tracking deficit to training, actuator physics or
+feedback timing. The [Task 03C proposals](docs/training_inference_comparison.md#task-03c-proposals-only)
+describe comparisons that could distinguish these explanations.
+
+All seven regression tests passed, including the existing standing replay.
+No training, command sweep, policy modification or upstream edit
+was performed for Task 03B. The earlier reviews remain below.
+
 # Engineering review — Task 03A
 
 **Approved.** The [observation trace](docs/policy_observations.md)
