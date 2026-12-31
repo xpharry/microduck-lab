@@ -6,7 +6,7 @@ NVIDIA GPU visible to the process. Allow several GB for CUDA wheels and caches.
 The reviewed host runs Ubuntu 24.04.5 x86_64, Python 3.12.3 and pip 24.0.
 Neither uv nor nvcc was on PATH initially. No system toolkit install was needed.
 
-The current uncommitted checkout already has the submodules. After the parent
+A checkout with initialized submodules already has the sources. Once the parent
 has been reviewed and committed, a fresh checkout can restore its recorded
 gitlinks with `git submodule update --init --recursive`. Do not use --remote.
 Compare the results with [the pins](architecture.md).

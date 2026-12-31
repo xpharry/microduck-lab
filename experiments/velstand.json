@@ -1,0 +1,12 @@
+{
+  "revision": "9a27b7ae49d1d1fadfaeb8e0a4a783514319d8dc",
+  "sha256": "ce894d30b3343036d499bfac1102bdaa58d59a21c1b58401ecb70fb6a2f63e0a",
+  "seed": 42,
+  "dt": 0.005,
+  "decimation": 4,
+  "voltage": 7.4,
+  "sag": 0.1,
+  "seconds": 8,
+  "active": [1, 7],
+  "twists": {"stand": [0,0,0], "forward": [0.3,0,0], "turn": [0,0,1.5], "forward_low": [0.2,0,0], "turn_low": [0,0,0.8]}
+}
