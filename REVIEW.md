@@ -1,3 +1,16 @@
+# Engineering review — Task 03C
+
+**Approved.** [Command response report and video gallery](docs/command_response.md)
+cover 110 baseline, 145 refinement and 200 matched history trials.
+
+- At 0.2425 m/s, two of five baseline-style starts succeeded, separated by 8.5 s in onset latency. No yaw command in the requested baseline initiated gait. The exploratory yaw extension reached five starts at 1.275 rad/s.
+- All 100 trials approaching from faster motion showed late gait. None of the 50 rising ramps produced gait during the hold. At 0.30 m/s from rest, steady forward speed averaged 0.1493 m/s. The root-frame estimate agreed within 0.0001 m/s at reported precision.
+- History dependence is established for these schedules. A causal mechanism and universal thresholds remain open. Yaw maintenance used an initial 1.50 rad/s command outside the historical range.
+
+All seven regression tests passed. After an interrupted history batch the remaining 41 trials were regenerated. Analysis validated all 455 recordings against their schedules and checked finite arrays. Paired zero controls matched exactly. Independent repeats of forward 0.2425 seed 44 from rest and yaw 1.0 seed 42 descending matched every stored array. No falls or unexpected floor contacts occurred.
+
+The four plots, eight 350-frame videos, two CSVs and raw recordings are local and ignored. Task 02 output checksums, the pinned policy digest and clean upstream submodules were verified. No training or controller changes.
+
 # Engineering review — Task 03B
 
 **Approved.** The official VelStand artifact maps to the v7 training

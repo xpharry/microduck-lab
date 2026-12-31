@@ -50,10 +50,14 @@ remain open for investigation. Their effects on tracking have not been isolated.
 - [PPO and provenance](docs/ppo_configuration.md) separates the v7 checkpoint, its documented launch and later defaults.
 - [Training versus inference](docs/training_inference_comparison.md) extends the Task 03A discrepancies and ranks questions for follow-up.
 
-## Task 03C — proposed only
+## Task 03C — approved
 
-Start with the accepted recordings. Then consider paired gait initiation versus
-continuation, turning in place versus walking, and isolated actuator and
-backlash comparisons. Keep in-range trials distinct from the 1.50 rad/s
-demonstration. See the [proposed protocol](docs/training_inference_comparison.md#task-03c-proposals-only).
-No cause has been established and no new locomotion experiment has run.
+[Command response](docs/command_response.md) covers 455 trials. Forward starts
+varied across seeds around 0.2425 m/s. No yaw step through 1 rad/s initiated
+gait from rest. Faster motion followed by lower commands sustained stepping
+at targets where starting failed. Rising ramps also differed from step inputs.
+
+Open questions include the lower maintenance boundary, sensitivity to preparation
+and ramp duration, and the cause of undertracking. Yaw preparation exceeded the
+historical command range. The [training and inference discrepancies](docs/training_inference_comparison.md)
+and proposed actuator and backlash comparisons remain unresolved.
