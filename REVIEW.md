@@ -1,3 +1,39 @@
+# Engineering review — Task 03A
+
+**Approved.** The [observation trace](docs/policy_observations.md)
+accounts for all 61 inputs, including the affine normalization embedded in
+the pinned model. The [action trace](docs/policy_actions.md) maps all 14
+outputs to named hinges and distinguishes independent mouth control from
+policy feedback. The [closed-loop analysis](docs/control_pipeline.md)
+links the inference commit, the manifest's training commit and BAM source.
+
+## Findings
+
+- [Single-session selection](docs/control_pipeline.md#command-processing)
+  leaves a tiny nonzero twist intact. The optional two-network threshold
+  cannot explain the accepted single-network behavior.
+- [Timing](docs/control_pipeline.md#one-control-interval) has two distinct
+  effects. Derived IMU and trunk data in the tested loop lag integrated
+  coordinates by one 5 ms step. The controller independently selects targets
+  aged 15–30 ms. The previous-action input reflects the last inference.
+- [Motor control](docs/control_pipeline.md#from-angle-error-to-torque) uses
+  firmware proportional gain, supply-limited PWM and back-EMF. The XML
+  position gains do not run in this BAM path.
+- [The training comparison](docs/control_pipeline.md#training-source-versus-inference)
+  identifies backlash, noise, delay, motor and command distribution differences.
+  The 1.50 rad/s turn exceeds the documented training range. Neither this
+  observation nor the source comparison establishes a cause for weak tracking.
+
+## Verification and scope
+
+Five [offline tests](test_velstand.py) passed with the accepted weights.
+They check synthetic slot order, ONNX graph and previous output, transmission
+indices and limits, seeded lag and computed torques, and 400 real policy calls
+over the original eight-second stand. Synthetic targets were never stepped.
+Run from the lab root with `.venv/bin/python -m unittest -v test_velstand`.
+No upstream changes, weight or gain edits, training, or command sweep.
+The Task 02 results below remain the accepted baseline.
+
 # Engineering review — Task 02
 
 **VelStand stood, walked and turned in CPU MuJoCo. Tracking was incomplete.**
